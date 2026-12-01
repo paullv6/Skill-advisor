@@ -1,0 +1,19 @@
+{
+  "id": "codex",
+  "display_name": "OpenAI Codex CLI",
+  "detect_paths": [
+    "~/.codex"
+  ],
+  "skills_dir": "~/.agents/skills",
+  "project_skills_dirs": [
+    ".agents/skills"
+  ],
+  "gate": {
+    "mode": "marker_block",
+    "path": "~/.codex/AGENTS.md"
+  },
+  "supports_disable_model_invocation": false,
+  "ask_tool": {
+    "name": null
+  }
+}

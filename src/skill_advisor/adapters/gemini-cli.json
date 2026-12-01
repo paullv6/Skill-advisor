@@ -1,0 +1,21 @@
+{
+  "id": "gemini-cli",
+  "display_name": "Gemini CLI",
+  "detect_paths": [
+    "~/.gemini/skills",
+    "~/.gemini/GEMINI.md"
+  ],
+  "skills_dir": "~/.gemini/skills",
+  "project_skills_dirs": [
+    ".gemini/skills",
+    ".agents/skills"
+  ],
+  "gate": {
+    "mode": "marker_block",
+    "path": "~/.gemini/GEMINI.md"
+  },
+  "supports_disable_model_invocation": false,
+  "ask_tool": {
+    "name": null
+  }
+}

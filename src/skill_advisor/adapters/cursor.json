@@ -1,0 +1,21 @@
+{
+  "id": "cursor",
+  "display_name": "Cursor",
+  "detect_paths": [
+    "~/.cursor"
+  ],
+  "skills_dir": "~/.cursor/skills",
+  "project_skills_dirs": [
+    ".cursor/skills",
+    ".agents/skills"
+  ],
+  "gate": {
+    "mode": "file",
+    "path": "~/.cursor/rules/skill-gate.mdc",
+    "frontmatter": "---\ndescription: Step 1 skill router gate for complex tasks\nalwaysApply: true\n---\n\n"
+  },
+  "supports_disable_model_invocation": true,
+  "ask_tool": {
+    "name": null
+  }
+}

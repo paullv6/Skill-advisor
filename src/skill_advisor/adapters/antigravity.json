@@ -1,0 +1,21 @@
+{
+  "id": "antigravity",
+  "display_name": "Antigravity",
+  "detect_paths": [
+    "~/.gemini/config",
+    "~/.gemini/antigravity"
+  ],
+  "skills_dir": "~/.gemini/config/skills",
+  "project_skills_dirs": [
+    ".agents/skills"
+  ],
+  "gate": {
+    "mode": "file",
+    "path": "~/.gemini/config/rules/skill-gate.md"
+  },
+  "supports_disable_model_invocation": true,
+  "ask_tool": {
+    "name": "ask_question",
+    "multi_select_hint": "is_multi_select: true"
+  }
+}

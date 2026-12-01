@@ -1,0 +1,97 @@
+{
+  "roles": [
+    "Process",
+    "Domain",
+    "Quality"
+  ],
+  "default_role": "Domain",
+  "thresholds": {
+    "small_max": 10,
+    "large_min": 61
+  },
+  "summary_lengths": {
+    "small": 140,
+    "medium": 115,
+    "large": 95
+  },
+  "keywords": {
+    "Process": [
+      "brainstorm",
+      "plan",
+      "spec",
+      "ticket",
+      "grill",
+      "debug",
+      "diagnos",
+      "research",
+      "workflow",
+      "handoff",
+      "subagent",
+      "parallel",
+      "dispatch",
+      "triage",
+      "retro",
+      "worktree",
+      "prototype",
+      "implement",
+      "questionnaire",
+      "superpowers",
+      "wayfinder",
+      "orchestrat"
+    ],
+    "Quality": [
+      "review",
+      "audit",
+      "tdd",
+      "test-driven",
+      "testing",
+      "lint",
+      "pre-commit",
+      "guardrail",
+      "verif",
+      "quality",
+      "domain-model",
+      "architecture",
+      "deep-module",
+      "deep module",
+      "ponytail",
+      "debt",
+      "discernment",
+      "security"
+    ]
+  },
+  "competing_pairs": [
+    {
+      "skills": ["brainstorming", "grill-me", "grill-with-docs", "grilling"],
+      "note": "open-ended framing vs structured decision-by-decision interview"
+    },
+    {
+      "skills": ["tdd", "test-driven-development"],
+      "note": "modular tracer-bullet TDD vs strict red-green TDD workflow"
+    },
+    {
+      "skills": ["diagnosing-bugs", "systematic-debugging"],
+      "note": "diagnostic loop vs four-phase debugging workflow"
+    },
+    {
+      "skills": ["code-review", "ponytail-review", "requesting-code-review"],
+      "note": "standards+spec review vs anti-bloat review vs formal review checklist"
+    },
+    {
+      "skills": ["ponytail", "using-superpowers", "writing-plans"],
+      "note": "minimal YAGNI change vs full structured engineering process"
+    },
+    {
+      "skills": ["skill-creator", "writing-skills", "writing-for-agents"],
+      "note": "eval-driven skill builder vs TDD skill authoring vs concise pointer-first guide"
+    },
+    {
+      "skills": ["frontend-design", "ui-ux-pro-max", "ui-styling"],
+      "note": "general aesthetic direction vs multi-stack UI database vs shadcn/Tailwind"
+    },
+    {
+      "skills": ["handoff", "claude-handoff"],
+      "note": "written handoff doc vs immediate background agent handoff"
+    }
+  ]
+}

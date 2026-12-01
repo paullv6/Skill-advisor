@@ -1,0 +1,23 @@
+{
+  "id": "claude-code",
+  "display_name": "Claude Code",
+  "detect_paths": [
+    "~/.claude"
+  ],
+  "skills_dir": "~/.claude/skills",
+  "project_skills_dirs": [
+    ".claude/skills",
+    ".agents/skills"
+  ],
+  "gate": {
+    "mode": "file",
+    "path": "~/.claude/rules/skill-gate.md",
+    "fallback_mode": "marker_block",
+    "fallback_path": "~/.claude/CLAUDE.md"
+  },
+  "supports_disable_model_invocation": true,
+  "ask_tool": {
+    "name": "AskUserQuestion",
+    "multi_select_hint": "multiSelect: true"
+  }
+}

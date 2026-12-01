@@ -1,0 +1,17 @@
+{
+  "id": "generic",
+  "display_name": "Generic Agent Skills CLI",
+  "detect_paths": [],
+  "skills_dir": "~/.agents/skills",
+  "project_skills_dirs": [
+    ".agents/skills"
+  ],
+  "gate": {
+    "mode": "marker_block",
+    "path": "~/.agents/AGENTS.md"
+  },
+  "supports_disable_model_invocation": false,
+  "ask_tool": {
+    "name": null
+  }
+}
