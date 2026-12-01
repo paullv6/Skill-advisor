@@ -18,7 +18,7 @@
 - `src/skill_advisor/catalog.py`: symlink-safe skill discovery, priority-ordered role classification, active-only competing pairs, and size-adaptive catalog rendering.
 - `src/skill_advisor/templates.py`: CLI-specific rendering for Step 1 Gate and Step 2 `SKILL.md`, plus standalone generic `SKILL.md`.
 - `src/skill_advisor/installer.py`: idempotent `install`, `sync`, `enable`, `restore`, `status`, and `uninstall` operations.
-- `skills/skill-advisor/SKILL.md`: standard Agent Skills entry point for `npx skills add <your-username>/skill-advisor`.
+- `skills/skill-advisor/SKILL.md`: standard Agent Skills entry point for `npx skills add paullv6/Skill-advisor`.
 
 ## 3. Declarative Multi-CLI Adapters
 Each JSON adapter specifies:

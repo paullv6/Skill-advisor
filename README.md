@@ -27,22 +27,22 @@ Instead of letting dozens of global skills bloat your agent's system prompt on e
 
 ### Option A: Install via `uv` or `pipx`
 ```bash
-uv tool install git+https://github.com/<your-username>/skill-advisor.git
-# or: pipx install git+https://github.com/<your-username>/skill-advisor.git
+uv tool install git+https://github.com/paullv6/Skill-advisor.git
+# or: pipx install git+https://github.com/paullv6/Skill-advisor.git
 
 skill-advisor install --cli auto
 ```
 
 ### Option B: Clone and run `./install.sh`
 ```bash
-git clone https://github.com/<your-username>/skill-advisor.git
-cd skill-advisor
+git clone https://github.com/paullv6/Skill-advisor.git
+cd Skill-advisor
 ./install.sh --cli auto
 ```
 
 ### Option C: Install the standalone skill via `npx skills add`
 ```bash
-npx skills add <your-username>/skill-advisor
+npx skills add paullv6/Skill-advisor
 ```
 > Note: `npx skills add` installs the standalone `skills/skill-advisor/SKILL.md`. To also install your CLI's Step 1 Gate and build `references/catalog.md`, run `skill-advisor install --cli auto`.
 

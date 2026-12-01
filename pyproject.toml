@@ -24,8 +24,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/<your-username>/skill-advisor"
-Repository = "https://github.com/<your-username>/skill-advisor"
+Homepage = "https://github.com/paullv6/Skill-advisor"
+Repository = "https://github.com/paullv6/Skill-advisor"
 
 [project.scripts]
 skill-advisor = "skill_advisor.cli:main"
