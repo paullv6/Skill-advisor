@@ -10,7 +10,18 @@ readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []
-keywords = ["ai-agents", "skills", "claude-code", "antigravity", "codex", "gemini-cli", "cursor", "cli"]
+keywords = [
+    "agent-skills",
+    "claude-skills",
+    "claude-code",
+    "ai-agents",
+    "skill-md",
+    "antigravity",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "cli",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",

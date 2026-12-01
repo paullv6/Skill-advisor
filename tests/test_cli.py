@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -70,6 +71,48 @@ class CliTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, msg=proc.stderr)
             self.assertIn("[dry-run] [claude-code] Installed Claude Code", proc.stdout)
             self.assertFalse((Path(tmp) / ".claude").exists())
+
+    def test_install_sh_piped_archive_mode(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            home = tmp_path / "home"
+            home.mkdir()
+            archive = tmp_path / "skill-advisor.tar.gz"
+            with tarfile.open(archive, "w:gz") as tf:
+                tf.add(REPO_ROOT / "src", arcname="Skill-advisor-main/src")
+
+            env = os.environ.copy()
+            env["HOME"] = str(home)
+            env["SKILL_ADVISOR_ARCHIVE_URL"] = archive.as_uri()
+            env.pop("PYTHONPATH", None)
+
+            install_script = (REPO_ROOT / "install.sh").read_text(encoding="utf-8")
+            proc = subprocess.run(
+                ["bash", "-s", "--", "--cli", "claude-code"],
+                input=install_script,
+                cwd=str(tmp_path),
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            wrapper = home / ".local" / "bin" / "skill-advisor"
+            self.assertTrue(wrapper.is_file())
+            self.assertTrue(os.access(wrapper, os.X_OK))
+            self.assertTrue((home / ".claude" / "rules" / "skill-gate.md").is_file())
+            self.assertTrue((home / ".claude" / "skills" / "skill-advisor" / "SKILL.md").is_file())
+
+            status_proc = subprocess.run(
+                [str(wrapper), "status", "--cli", "claude-code"],
+                cwd=str(tmp_path),
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(status_proc.returncode, 0, msg=status_proc.stderr)
+            self.assertIn("catalog    : fresh", status_proc.stdout)
 
 
 if __name__ == "__main__":

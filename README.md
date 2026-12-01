@@ -1,90 +1,143 @@
 # skill-advisor
 
-A modular, zero-dependency two-step skill router and compact catalog generator for coding agent CLIs.
+**Stop loading 50+ `SKILL.md` files on every prompt.** `skill-advisor` routes your coding agent's skills in two lightweight steps—cutting prompt bloat, preventing conflicting skill rules, and working across **any CLI** and **any number of skills (`0` to `200+`)**.
 
-Instead of letting dozens of global skills bloat your agent's system prompt on every turn, `skill-advisor` splits discovery into two lightweight steps:
-
-1. **Step 1 — Gate**: A tiny routing rule triggers `skill-advisor` only on genuinely complex tasks (simple questions run directly).
-2. **Step 2 — Advisor & Compact Catalog**: Reads a size-adaptive `references/catalog.md` grouped by complementary roles (`Process`, `Domain`, `Quality`), flags competing skills, asks you which pack to activate, and loads **only** the selected `SKILL.md` files.
-
----
-
-## Features
-
-- **Multi-CLI out of the box**: Built-in adapters for **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, **Cursor**, and **Generic** (`~/.agents/skills`), plus custom JSON adapters.
-- **Scales to any skill count (`0` to `200+`)**:
-  - `0` skills: helpful empty-state catalog.
-  - `1–10` skills: compact flat tagged list (140-char summaries).
-  - `11–60` skills: grouped by `Process` / `Domain` / `Quality` (115-char summaries).
-  - `61+` skills: grouped with tighter 95-char summaries so the catalog still fits in one `read_file`.
-- **Active-only competing pairs**: Competing-skill notes appear in `catalog.md` only when at least two members of a group are actually installed.
-- **Safe by default**: Never modifies existing skills' `disable-model-invocation` unless you pass `--disable-auto`, and never overwrites unmanaged rule files without `--force`.
-- **Zero dependencies**: Pure Python `>= 3.10` standard library.
+![Works with Claude Code](https://img.shields.io/badge/Claude_Code-supported-3FB950?style=flat-square)
+![Works with Antigravity](https://img.shields.io/badge/Antigravity-supported-3FB950?style=flat-square)
+![Works with Cursor](https://img.shields.io/badge/Cursor-supported-58A6FF?style=flat-square)
+![Works with Codex](https://img.shields.io/badge/OpenAI_Codex-supported-58A6FF?style=flat-square)
+![Works with Gemini CLI](https://img.shields.io/badge/Gemini_CLI-supported-58A6FF?style=flat-square)
+![Agent Skills SKILL.md](https://img.shields.io/badge/Agent_Skills-SKILL.md-BC8CFF?style=flat-square)
+![Python 3.10+ Zero Dependencies](https://img.shields.io/badge/Python-3.10%2B_Zero_Deps-blue?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 ---
 
-## Quickstart
+## Install in 1 Line
 
-### Option A: Install via `uv` or `pipx`
+Auto-detects your installed agent CLI(s), installs the Step 1 Gate, generates a tailored Step 2 `SKILL.md`, and builds your compact `references/catalog.md`:
+
 ```bash
-uv tool install git+https://github.com/paullv6/Skill-advisor.git
-# or: pipx install git+https://github.com/paullv6/Skill-advisor.git
-
-skill-advisor install --cli auto
+curl -fsSL https://raw.githubusercontent.com/paullv6/Skill-advisor/main/install.sh | bash -s -- --cli auto
 ```
 
-### Option B: Clone and run `./install.sh`
-```bash
-git clone https://github.com/paullv6/Skill-advisor.git
-cd Skill-advisor
-./install.sh --cli auto
-```
+Or install via **`vercel-labs/skills`** / **`uv`** / **`pipx`**:
 
-### Option C: Install the standalone skill via `npx skills add`
 ```bash
+# Standard Agent Skills manager (installs standalone skills/skill-advisor/SKILL.md)
 npx skills add paullv6/Skill-advisor
+
+# Or install the CLI tool globally with uv / pipx
+uv tool install git+https://github.com/paullv6/Skill-advisor.git && skill-advisor install --cli auto
 ```
-> Note: `npx skills add` installs the standalone `skills/skill-advisor/SKILL.md`. To also install your CLI's Step 1 Gate and build `references/catalog.md`, run `skill-advisor install --cli auto`.
+
+> **Tip for 10+ skills:** Add `--disable-auto` (on CLIs that support `disable-model-invocation`, such as **Claude Code**, **Antigravity**, and **Cursor**) so only `skill-advisor` stays auto-invoked and every other skill is loaded on demand.
 
 ---
 
-## Supported CLIs
+## See It in Action
 
-| Adapter ID | CLI | Global Skills Dir | Step 1 Gate | Interactive Picker | `disable-model-invocation` |
+![skill-advisor Before vs After demo](assets/demo.gif)
+
+---
+
+## Real Example: Before vs After
+
+### Prompt 1 — Simple question (no overhead)
+> *"What does `git rebase --onto` do?"*
+
+- **Without `skill-advisor`**: Dozens of skill descriptions stay loaded in context (`pdf`, `docx`, `frontend-design`, `tdd`, `brainstorming`, etc.).
+- **With `skill-advisor`**: The Step 1 Gate sees a simple question and **answers directly**—zero catalog reads, zero extra turns.
+
+### Prompt 2 — Complex task
+> *"Add OAuth2 PKCE login and role-based access control to our FastAPI service."*
+
+<details>
+<summary><b>Before (without skill-advisor):</b> bloated context + competing skills collide</summary>
+
+- Every turn pays for all installed skill descriptions (`~14,000` tokens with 88 skills).
+- Overlapping skills fire together with contradictory rules:
+  - `brainstorming` + `grill-me` both try to lead discovery.
+  - `tdd` + `test-driven-development` prescribe conflicting test loops.
+  - `code-review` + `ponytail-review` duplicate review checklists.
+
+</details>
+
+<details open>
+<summary><b>After (with skill-advisor):</b> exact agent output on Claude Code / Antigravity</summary>
+
+1. **Step 1 Gate** triggers `skill-advisor/SKILL.md`, which reads `references/catalog.md` in one call.
+2. **Exact agent response**:
+   ```text
+   Here are the highest-signal skills for adding OAuth2 PKCE + RBAC:
+
+   - **brainstorming** — Process — frame auth flows, token lifecycle, and RBAC edge cases before coding (skipping `grill-me`).
+   - **fastapi-auth** — Domain — FastAPI OAuth2 PKCE, JWT verification, and dependency guards.
+   - **tdd** — Quality — test-first RBAC route protection (skipping `test-driven-development`).
+
+   Which skills would you like to activate?
+   1. (Recommended) Recommended pack: brainstorming + fastapi-auth + tdd
+   2. brainstorming (Process)
+   3. fastapi-auth (Domain)
+   4. tdd (Quality)
+   5. No skill (proceed directly)
+   ```
+3. You pick option `1` -> the agent loads **only those 3 `SKILL.md` files** and starts executing immediately.
+
+</details>
+
+---
+
+## Supported Tools & CLIs
+
+Works out of the box with every major `SKILL.md` / Agent Skills runtime, plus custom JSON adapters:
+
+| CLI / Tool | Adapter ID | Global Skills Directory | Step 1 Gate Location | Native Picker | `disable-model-invocation` |
 |---|---|---|---|---|---|
-| `antigravity` | Antigravity | `~/.gemini/config/skills` | `~/.gemini/config/rules/skill-gate.md` | `ask_question` | Yes |
-| `claude-code` | Claude Code | `~/.claude/skills` | `~/.claude/rules/skill-gate.md` (or `--gate-mode marker` -> `~/.claude/CLAUDE.md`) | `AskUserQuestion` | Yes |
-| `codex` | OpenAI Codex CLI | `~/.agents/skills` | Marker block in `~/.codex/AGENTS.md` | Numbered list | No |
-| `gemini-cli` | Gemini CLI | `~/.gemini/skills` | Marker block in `~/.gemini/GEMINI.md` | Numbered list | No |
-| `cursor` | Cursor | `~/.cursor/skills` | `~/.cursor/rules/skill-gate.mdc` | Numbered list | Yes |
-| `generic` | Generic Agent Skills | `~/.agents/skills` | Marker block in `~/.agents/AGENTS.md` | Numbered list | No |
+| **Claude Code** | `claude-code` | `~/.claude/skills` | `~/.claude/rules/skill-gate.md` *(or `--gate-mode marker` -> `~/.claude/CLAUDE.md`)* | `AskUserQuestion` | Yes |
+| **Antigravity** | `antigravity` | `~/.gemini/config/skills` | `~/.gemini/config/rules/skill-gate.md` | `ask_question` | Yes |
+| **Cursor** | `cursor` | `~/.cursor/skills` | `~/.cursor/rules/skill-gate.mdc` | Numbered list | Yes |
+| **OpenAI Codex CLI** | `codex` | `~/.agents/skills` | Marker block in `~/.codex/AGENTS.md` | Numbered list | No |
+| **Gemini CLI** | `gemini-cli` | `~/.gemini/skills` | Marker block in `~/.gemini/GEMINI.md` | Numbered list | No |
+| **Generic (`SKILL.md`)** | `generic` | `~/.agents/skills` | Marker block in `~/.agents/AGENTS.md` | Numbered list | No |
+
+---
+
+## Adapts to Any Skill Count (`0` to `200+`)
+
+No hardcoded skill lists. Every catalog is built dynamically from what you actually have installed:
+
+| Installed Skills | Catalog Layout | Summary Budget | Competing Pairs Section |
+|---|---|---|---|
+| **`0`** | Empty-state helper with `sync` hint | — | Hidden |
+| **`1 – 10`** | Flat tagged list (`- **name** [Role]: ...`) | 140 chars | Shown only if ≥ 2 members installed |
+| **`11 – 60`** | Grouped by `Process` / `Domain` / `Quality` | 115 chars | Shown only if ≥ 2 members installed |
+| **`61+`** | Grouped by role with tight summaries | 95 chars | Shown only if ≥ 2 members installed |
 
 ---
 
 ## CLI Commands
 
 ```bash
-# Detect and list available CLI adapters
+# Inspect detected CLIs and adapter paths
 skill-advisor list-clis
 
-# Install for auto-detected CLIs (or target claude-code / antigravity / all)
+# Install or update for a specific CLI (safe: leaves other skills untouched by default)
 skill-advisor install --cli claude-code
-skill-advisor install --cli antigravity --disable-auto
-
-# Claude Code using a marker block inside ~/.claude/CLAUDE.md instead of rules/
+skill-advisor install --cli claude-code --disable-auto
 skill-advisor install --cli claude-code --gate-mode marker
 
 # Rebuild references/catalog.md after adding or removing skills
 skill-advisor sync --cli auto
 
-# Re-enable auto-invocation on specific skills, or restore all skills
+# Keep specific skills always auto-invoked, or restore all skills
 skill-advisor enable brainstorming tdd --cli claude-code
 skill-advisor restore --cli claude-code
 
-# Check gate, catalog freshness, and malformed SKILL.md warnings
+# Check gate status, catalog freshness, and malformed SKILL.md warnings
 skill-advisor status --cli auto   # alias: doctor
 
-# Cleanly remove skill-advisor (and restore auto-invocation flags)
+# Remove gate + skill-advisor cleanly (restores auto-invocation flags by default)
 skill-advisor uninstall --cli auto
 ```
 
@@ -94,8 +147,8 @@ All mutating commands support `--dry-run` to preview changes safely.
 
 ## Customization
 
-### User Config (`~/.config/skill-advisor/config.json`)
-Override skill roles, add custom competing pairs, ignore skills, include extra directories, or tune scaling thresholds:
+### Per-User Config (`~/.config/skill-advisor/config.json`)
+Override role classifications, add custom competing pairs, ignore drafts, include extra directories, or tune scaling thresholds:
 
 ```json
 {
@@ -117,16 +170,18 @@ Override skill roles, add custom competing pairs, ignore skills, include extra d
 }
 ```
 
-You can also annotate any individual `SKILL.md` frontmatter with `role: Process | Domain | Quality` (or `metadata:\n  role: Quality`).
+You can also set `role: Process | Domain | Quality` (or `metadata:\n  role: Quality`) directly inside any skill's YAML frontmatter.
 
 ### Custom CLI Adapter
-Drop a JSON file in `~/.config/skill-advisor/adapters/my-cli.json` (or pass `--adapter path/to/adapter.json`). See [CONTRIBUTING.md](CONTRIBUTING.md) for the schema.
+Add any new agent CLI with one JSON file in `~/.config/skill-advisor/adapters/my-cli.json` (or pass `--adapter path/to/adapter.json`). See [CONTRIBUTING.md](CONTRIBUTING.md) for the schema.
 
 ---
 
 ## Development
 
 ```bash
+git clone https://github.com/paullv6/Skill-advisor.git
+cd Skill-advisor
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
