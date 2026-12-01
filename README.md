@@ -35,12 +35,6 @@ uv tool install git+https://github.com/paullv6/Skill-advisor.git && skill-adviso
 
 ---
 
-## See It in Action
-
-![skill-advisor Before vs After demo](assets/demo.gif)
-
----
-
 ## Real Example: Before vs After
 
 ### Prompt 1 — Simple question (no overhead)
